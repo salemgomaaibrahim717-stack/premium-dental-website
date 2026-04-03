@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="التأمين والأسعار - عيادة بيرل لطب الأسنان. أسعار تنافسية وتعاقدات مع أكبر شركات التأمين">
+    <title>التأمين والأسعار | بيرل لطب الأسنان</title>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🦷</text></svg>">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;800;900&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css">
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        .insurance-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 24px;
+            margin-bottom: 60px;
+        }
+        .insurance-card {
+            background: var(--bg-primary);
+            border: 2px solid var(--gray-200);
+            border-radius: var(--radius-xl);
+            padding: 30px 20px;
+            text-align: center;
+            transition: all var(--transition-base);
+            cursor: pointer;
+        }
+        .insurance-card:hover {
+            border-color: var(--primary);
+            transform: translateY(-6px);
+            box-shadow: var(--shadow-lg);
+        }
+        .insurance-card .ins-icon {
+            width: 70px;
+            height: 70px;
+            background: var(--primary-50);
+            border-radius: var(--radius-lg);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 16px;
+            font-size: 28px;
+            color: var(--primary);
+        }
+        .insurance-card h4 {
+            font-size: 16px;
+            font-weight: 700;
+            color: var(--text-primary);
+            margin-bottom: 4px;
+        }
+        .insurance-card p {
+            font-size: 13px;
+            color: var(--text-muted);
+        }
+        .faq-section { margin-top: 60px; }
+        .faq-item {
+            background: var(--bg-primary);
+            border: 1px solid var(--gray-200);
+            border-radius: var(--radius-lg);
+            margin-bottom: 16px;
+            overflow: hidden;
+            transition: all var(--transition-base);
+        }
+        .faq-item.active { border-color: var(--primary); box-shadow: var(--shadow-md); }
+        .faq-question {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 20px 24px;
+            cursor: pointer;
+            font-weight: 700;
+            font-size: 16px;
+            color: var(--text-primary);
+            transition: all var(--transition-base);
+        }
+        .faq-question:hover { color: var(--primary); }
+        .faq-question i {
+            transition: transform var(--transition-base);
+            color: var(--primary);
+        }
+        .faq-item.active .faq-question i { transform: rotate(180deg); }
+        .faq-answer {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.4s ease;
+        }
+        .faq-answer-inner {
+            padding: 0 24px 20px;
+            font-size: 15px;
+            color: var(--text-secondary);
+            line-height: 1.8;
+        }
+        .faq-item.active .faq-answer { max-height: 300px; }
+        .payment-methods {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+        }
+        .payment-card {
+            background: var(--bg-primary);
+            border: 1px solid var(--gray-200);
+            border-radius: var(--radius-lg);
+            padding: 24px;
+            text-align: center;
+            transition: all var(--transition-base);
+        }
+        .payment-card:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-md);
+        }
+        .payment-card i {
+            font-size: 36px;
+            color: var(--primary);
+            margin-bottom: 12px;
+        }
+        .payment-card h4 {
+            font-size: 15px;
+            font-weight: 700;
+            color: var(--text-primary);
+        }
+        .payment-card p {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-top: 4px;
+        }
+        @media (max-width: 768px) {
+            .insurance-grid { grid-template-columns: repeat(2, 1fr); }
+            .payment-methods { grid-template-columns: repeat(2, 1fr); }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="loader-wrapper">
+        <div class="loader-content">
+            <div class="youtube-loader"></div>
+        </div>
+    </div>
+
+    <!-- NAVBAR -->
+    <nav class="navbar scrolled">
+        <div class="container">
+            <a href="index.html" class="nav-logo">
+                <div class="nav-logo-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/><path d="M3.22 12H9.5l.5-1 2 4.5 2-7 1.5 3.5h5.27"/></svg></div>
+                <div class="nav-logo-text"><span class="brand">بيرل دنتال</span><span class="tagline">PEARL DENTAL CLINIC</span></div>
+            </a>
+            <div class="nav-links">
+                <a href="index.html">الرئيسية</a><a href="services.html">خدماتنا</a><a href="team.html">فريقنا</a><a href="gallery.html">أعمالنا</a><a href="insurance.html" class="active">التأمين والأسعار</a><a href="location.html">الموقع</a><a href="contact.html">تواصل معنا</a>
+            </div>
+            <div class="nav-actions">
+                <button class="theme-toggle" aria-label="تبديل المظهر">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="moon-icon"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="sun-icon" style="display:none;"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
+                </button>
+                <a href="contact.html" class="btn-nav">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2v4"/><path d="M16 2v4"/><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M3 10h18"/><path d="m9 16 2 2 4-4"/></svg>
+                    احجز موعد
+                </a>
+                <button class="mobile-toggle" aria-label="القائمة"><span></span><span></span><span></span></button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- PAGE HEADER -->
+    <section class="page-header">
+        <h1>التأمين والأسعار</h1>
+        <div class="breadcrumb">
+            <a href="index.html">الرئيسية</a><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="margin: 0 10px;"><path d="m15 18-6-6 6-6"/></svg><span class="current">التأمين والأسعار</span>
+        </div>
+    </section>
+
+    <!-- INSURANCE PARTNERS -->
+    <section class="section">
+        <div class="container">
+            <div class="section-header reveal">
+                <div class="section-badge"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="margin-left: 5px;"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg> شركاء التأمين</div>
+                <h2 class="section-title">نتعامل مع <span>أكبر شركات</span> التأمين</h2>
+                <p class="section-subtitle">نقبل بطاقات التأمين من أغلب شركات التأمين المعتمدة في المملكة لتسهيل حصولكم على العلاج</p>
+            </div>
+
+            <div class="insurance-grid stagger-children reveal">
+                <div class="insurance-card">
+                    <div class="ins-icon"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg></div>
+                    <h4>بوبا العربية</h4>
+                    <p>Bupa Arabia</p>
+                </div>
+                <div class="insurance-card">
+                    <div class="ins-icon"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/><path d="M12 8v4"/><path d="M12 16h.01"/></svg></div>
+                    <h4>التعاونية</h4>
+                    <p>Tawuniya</p>
+                </div>
+                <div class="insurance-card">
+                    <div class="ins-icon"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg></div>
+                    <h4>ميدغلف</h4>
+                    <p>MedGulf</p>
+                </div>
+                <div class="insurance-card">
+                    <div class="ins-icon"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 8v4"/><path d="M12 16h.01"/></svg></div>
+                    <h4>الراجحي تكافل</h4>
+                    <p>Al Rajhi Takaful</p>
+                </div>
+                <div class="insurance-card">
+                    <div class="ins-icon"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg></div>
+                    <h4>ملاذ للتأمين</h4>
+                    <p>Malath Insurance</p>
+                </div>
+                <div class="insurance-card">
+                    <div class="ins-icon"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/><path d="M12 11h.01"/></svg></div>
+                    <h4>وفا للتأمين</h4>
+                    <p>Wafa Insurance</p>
+                </div>
+                <div class="insurance-card">
+                    <div class="ins-icon"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 14.5c0-1.26-.73-2.45-2-3.12V4H7v7.38c-1.27.67-2 1.86-2 3.12 0 1.5 1.5 3 3.5 3h7c2 0 3.5-1.5 3.5-3z"/><path d="M12 11v6"/></svg></div>
+                    <h4>أكسا التعاونية</h4>
+                    <p>AXA Cooperative</p>
+                </div>
+                <div class="insurance-card">
+                    <div class="ins-icon"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></div>
+                    <h4>والاء للتأمين</h4>
+                    <p>Walaa Insurance</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PRICING -->
+    <section class="section" style="background: var(--bg-secondary);">
+        <div class="container">
+            <div class="section-header reveal">
+                <div class="section-badge"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="margin-left: 5px;"><path d="M12 2v10l4.5 4.5"/><path d="M3 5c0-1.1.9-2 2-2h3"/><path d="M21 5c0-1.1-.9-2-2-2h-3"/><path d="M3 19c0 1.1.9 2 2 2h3"/><path d="M21 19c0 1.1-.9 2 2 2h-3"/></svg> باقات الأسعار</div>
+                <h2 class="section-title">أسعار <span>تنافسية</span> وشفافة</h2>
+                <p class="section-subtitle">نقدم أسعاراً عادلة وشفافة مع خطط دفع مرنة تناسب جميع الميزانيات</p>
+            </div>
+
+            <div class="pricing-grid stagger-children reveal">
+                <div class="pricing-card">
+                    <div class="pricing-icon"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg></div>
+                    <h3>باقة الإشراق</h3>
+                    <div class="pricing-price">تبدأ من <span class="amount">500</span> ر.س</div>
+                    <ul class="pricing-features">
+                        <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="margin-left: 8px; color: var(--primary);"><path d="M20 6 9 17l-5-5"/></svg> كشف وتشخيص شامل</li>
+                        <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="margin-left: 8px; color: var(--primary);"><path d="M20 6 9 17l-5-5"/></svg> تنظيف وتلميع احترافي</li>
+                        <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="margin-left: 8px; color: var(--primary);"><path d="M20 6 9 17l-5-5"/></svg> أشعة بانورامية</li>
+                        <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="margin-left: 8px; color: var(--primary);"><path d="M20 6 9 17l-5-5"/></svg> خطة علاج مخصصة</li>
+                        <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="margin-left: 8px; color: var(--primary);"><path d="M20 6 9 17l-5-5"/></svg> فحص اللثة</li>
+                    </ul>
+                    <button class="btn-pricing" onclick="window.location.href='contact.html'">احجز الآن</button>
+                </div>
+
+                <div class="pricing-card featured">
+                    <div class="pricing-icon"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg></div>
+                    <h3>باقة اللؤلؤة</h3>
+                    <div class="pricing-price">تبدأ من <span class="amount">3,500</span> ر.س</div>
+                    <ul class="pricing-features">
+                        <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="margin-left: 8px; color: var(--primary);"><path d="M20 6 9 17l-5-5"/></svg> كل مميزات باقة الإشراق</li>
+                        <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="margin-left: 8px; color: var(--primary-light);"><polyline points="20 6 9 17 4 12"/></svg> تبييض ليزر متطور</li>
+                        <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="margin-left: 8px; color: var(--primary);"><path d="M20 6 9 17l-5-5"/></svg> قالب تبييض منزلي</li>
+                        <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="margin-left: 8px; color: var(--primary);"><path d="M20 6 9 17l-5-5"/></svg> معجون تبييض خاص</li>
+                        <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="margin-left: 8px; color: var(--primary);"><path d="M20 6 9 17l-5-5"/></svg> متابعة لمدة 3 أشهر</li>
+                        <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="margin-left: 8px; color: var(--primary);"><path d="M20 6 9 17l-5-5"/></svg> خصم 15% على الخدمات</li>
+                    </ul>
+                    <button class="btn-pricing" onclick="window.location.href='contact.html'">احجز الآن</button>
+                </div>
+
+                <div class="pricing-card">
+                    <div class="pricing-icon"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11.5 2.5 9 11h6l-2.5-8.5z"/><path d="M12 12v10"/><path d="M2 12h20"/><path d="M12 12 7 7"/><path d="M12 12 17 7"/></svg></div>
+                    <h3>باقة الماس</h3>
+                    <div class="pricing-price">تبدأ من <span class="amount">8,000</span> ر.س</div>
+                    <ul class="pricing-features">
+                        <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="margin-left: 8px; color: var(--primary);"><path d="M20 6 9 17l-5-5"/></svg> كل مميزات باقة اللؤلؤة</li>
+                        <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="margin-left: 8px; color: var(--primary);"><path d="M20 6 9 17l-5-5"/></svg> فينيرز (4 أسنان)</li>
+                        <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="margin-left: 8px; color: var(--primary);"><path d="M20 6 9 17l-5-5"/></svg> تصميم رقمي للابتسامة</li>
+                        <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="margin-left: 8px; color: var(--primary);"><path d="M20 6 9 17l-5-5"/></svg> متابعة لمدة سنة</li>
+                        <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="margin-left: 8px; color: var(--primary);"><path d="M20 6 9 17l-5-5"/></svg> خصم 25% على الخدمات</li>
+                        <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="margin-left: 8px; color: var(--primary);"><path d="M20 6 9 17l-5-5"/></svg> أولوية في المواعيد</li>
+                    </ul>
+                    <button class="btn-pricing" onclick="window.location.href='contact.html'">احجز الآن</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PAYMENT METHODS -->
+    <section class="section">
+        <div class="container">
+            <div class="section-header reveal">
+                <div class="section-badge"><i class="fas fa-credit-card"></i> طرق الدفع</div>
+                <h2 class="section-title">طرق دفع <span>مرنة</span> ومتعددة</h2>
+            </div>
+
+            <div class="payment-methods stagger-children reveal">
+                <div class="payment-card">
+                    <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="margin-bottom: 12px; color: var(--primary);"><rect width="20" height="12" x="2" y="6" rx="2"/><circle cx="12" cy="12" r="2"/><path d="M6 12h.01M18 12h.01"/></svg>
+                    <h4>الدفع النقدي</h4>
+                    <p>نقداً في العيادة</p>
+                </div>
+                <div class="payment-card">
+                    <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="margin-bottom: 12px; color: var(--primary);"><rect width="20" height="14" x="2" y="5" rx="2"/><line x1="2" x2="22" y1="10" y2="10"/></svg>
+                    <h4>بطاقات الائتمان</h4>
+                    <p>Visa / MasterCard / Mada</p>
+                </div>
+                <div class="payment-card">
+                    <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="margin-bottom: 12px; color: var(--primary);"><rect width="14" height="20" x="5" y="2" rx="2" ry="2"/><path d="M12 18h.01"/></svg>
+                    <h4>Apple Pay</h4>
+                    <p>الدفع عبر الجوال</p>
+                </div>
+                <div class="payment-card">
+                    <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="margin-bottom: 12px; color: var(--primary);"><rect width="18" height="18" x="3" y="4" rx="2" ry="2"/><line x1="16" x2="16" y1="2" y2="6"/><line x1="8" x2="8" y1="2" y2="6"/><line x1="3" x2="21" y1="10" y2="10"/><path d="m9 16 2 2 4-4"/></svg>
+                    <h4>تقسيط بدون فوائد</h4>
+                    <p>حتى 12 شهر بدون فوائد</p>
+                </div>
+            </div>
+
+            <!-- FAQ -->
+            <div class="faq-section reveal">
+                <div class="section-header">
+                    <div class="section-badge"><i class="fas fa-circle-question"></i> أسئلة شائعة</div>
+                    <h2 class="section-title">أسئلة <span>متكررة</span></h2>
+                </div>
+
+                <div class="container-sm">
+                    <div class="faq-item active">
+                        <div class="faq-question" onclick="toggleFaq(this)">
+                            هل تقبلون التأمين الطبي؟
+                            <i class="fas fa-chevron-down"></i>
+                        </div>
+                        <div class="faq-answer">
+                            <div class="faq-answer-inner">نعم، نتعامل مع أكبر شركات التأمين في المملكة مثل بوبا، التعاونية، ميدغلف، والعديد من الشركات الأخرى. يرجى الاتصال بنا للتأكد من تغطية بوليصتكم.</div>
+                        </div>
+                    </div>
+                    <div class="faq-item">
+                        <div class="faq-question" onclick="toggleFaq(this)">
+                            هل تتوفر خطط تقسيط للعلاجات الكبيرة؟
+                            <i class="fas fa-chevron-down"></i>
+                        </div>
+                        <div class="faq-answer">
+                            <div class="faq-answer-inner">نعم، نوفر خطط تقسيط مرنة بدون فوائد تصل حتى 12 شهراً للعلاجات الكبيرة مثل زراعة الأسنان والفينيرز وتقويم الأسنان. تواصل معنا لمعرفة التفاصيل.</div>
+                        </div>
+                    </div>
+                    <div class="faq-item">
+                        <div class="faq-question" onclick="toggleFaq(this)">
+                            هل الاستشارة الأولى مجانية؟
+                            <i class="fas fa-chevron-down"></i>
+                        </div>
+                        <div class="faq-answer">
+                            <div class="faq-answer-inner">نعم! نقدم استشارة أولية مجانية تشمل فحصاً شاملاً وخطة علاج مخصصة. احجز موعدك الآن واحصل على تشخيص دقيق من خبرائنا.</div>
+                        </div>
+                    </div>
+                    <div class="faq-item">
+                        <div class="faq-question" onclick="toggleFaq(this)">
+                            ما هي مدة ضمان الفينيرز والزراعة؟
+                            <i class="fas fa-chevron-down"></i>
+                        </div>
+                        <div class="faq-answer">
+                            <div class="faq-answer-inner">نقدم ضمان 10 سنوات على الفينيرز الخزفية وضمان مدى الحياة على الزراعات السويسرية (Straumann). الضمان يشمل الاستبدال المجاني في حالة وجود أي عيب في التصنيع.</div>
+                        </div>
+                    </div>
+                    <div class="faq-item">
+                        <div class="faq-question" onclick="toggleFaq(this)">
+                            هل الأسعار شاملة لجميع المتابعات؟
+                            <i class="fas fa-chevron-down"></i>
+                        </div>
+                        <div class="faq-answer">
+                            <div class="faq-answer-inner">نعم، جميع أسعار الباقات شاملة لزيارات المتابعة خلال فترة الضمان. كما نوفر فحوصات دورية مجانية لحاملي بطاقة عضوية بيرل.</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="cta-section">
+        <div class="container">
+            <div class="cta-content reveal">
+                <h2>استشارة مجانية + خصم 20%</h2>
+                <p>احجز موعدك الآن واحصل على استشارة مجانية مع خصم 20% على أول علاج لك</p>
+                <a href="contact.html" class="btn-cta"><i class="fas fa-gift"></i> احصل على العرض</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand"><div class="logo"><div class="logo-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/><path d="M3.22 12H9.5l.5-1 2 4.5 2-7 1.5 3.5h5.27"/></svg></div><span class="logo-text">بيرل دنتال</span></div><p>عيادة بيرل لطب الأسنان - وجهتكم الأولى للعناية بصحة وجمال أسنانكم.</p><div class="footer-social"><a href="#" aria-label="Facebook"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg></a><a href="#" aria-label="Instagram"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="20" x="2" y="2" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"/></svg></a><a href="#" aria-label="Twitter"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 4s-.7 2.1-2 3.4c1.6 10-9.4 17.3-18 11.6 2.2.1 4.4-.6 6-2C3 15.5.5 9.6 3 5c2.2 2.6 5.6 4.1 9 4-.9-4.2 4-6.6 7-3.8 1.1 0 3-1.2 3-1.2z"/></svg></a><a href="#" aria-label="YouTube"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22.54 6.42a2.78 2.78 0 0 0-1.94-2C18.88 4 12 4 12 4s-6.88 0-8.6.42a2.78 2.78 0 0 0-1.94 2C1 8.14 1 12 1 12s0 3.86.42 5.58a2.78 2.78 0 0 0 1.94 2c1.72.42 8.6.42 8.6.42s6.88 0 8.6-.42a2.78 2.78 0 0 0 1.94-2C23 15.86 23 12 23 12s0-3.86-.42-5.58z"/><polygon points="9.75 15.02 15.5 12 9.75 8.98 9.75 15.02"/></svg></a><a href="#" aria-label="Snapchat"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2c-.5 0-1 .2-1.4.5a3 3 0 0 0-1.6 2.5c0 1.1-.3 2.1-.9 3-.6.9-1.5 1.5-2.6 1.8-.8.2-1.5.7-2 1.4-.5.7-.7 1.5-.7 2.3 0 .8.2 1.6.7 2.3.5.7 1.2 1.2 2 1.4 1.1.3 2 .9 2.6 1.8.6.9.9 1.9.9 3a3 3 0 0 0 1.6 2.5c.4.3.9.5 1.4.5s1-.2 1.4-.5a3 3 0 0 0 1.6-2.5c0-1.1.3-2.1.9-3 .6-.9 1.5-1.5 2.6-1.8.8-.2 1.5-.7 2-1.4.5-.7.7-1.5.7-2.3 0-.8-.2-1.6-.7-2.3-.5-.7-1.2-1.2-2-1.4-1.1-.3-2-.9-2.6-1.8-.6-.9-.9-1.9-.9-3a3 3 0 0 0-1.6-2.5c-.4-.3-.9-.5-1.4-.5z"/></svg></a></div></div>
+                <div class="footer-col"><h4>روابط سريعة</h4><ul><li><a href="index.html"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="margin-left: 8px;"><path d="m15 18-6-6 6-6"/></svg> الرئيسية</a></li><li><a href="services.html"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="margin-left: 8px;"><path d="m15 18-6-6 6-6"/></svg> خدماتنا</a></li><li><a href="team.html"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="margin-left: 8px;"><path d="m15 18-6-6 6-6"/></svg> فريقنا</a></li><li><a href="gallery.html"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="margin-left: 8px;"><path d="m15 18-6-6 6-6"/></svg> أعمالنا</a></li><li><a href="contact.html"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="margin-left: 8px;"><path d="m15 18-6-6 6-6"/></svg> تواصل معنا</a></li></ul></div>
+                <div class="footer-col"><h4>خدماتنا</h4><ul><li><a href="services.html"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="margin-left: 8px;"><path d="m15 18-6-6 6-6"/></svg> تبييض الأسنان</a></li><li><a href="services.html"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="margin-left: 8px;"><path d="m15 18-6-6 6-6"/></svg> فينيرز وتجميل</a></li><li><a href="services.html"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="margin-left: 8px;"><path d="m15 18-6-6 6-6"/></svg> زراعة الأسنان</a></li><li><a href="services.html"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="margin-left: 8px;"><path d="m15 18-6-6 6-6"/></svg> تقويم الأسنان</a></li><li><a href="services.html"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="margin-left: 8px;"><path d="m15 18-6-6 6-6"/></svg> جراحة الفم</a></li></ul></div>
+                <div class="footer-col"><h4>تواصل معنا</h4><ul><li><a href="tel:+966501234567"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="margin-left: 10px;"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg> +966 50 123 4567</a></li><li><a href="mailto:info@pearldental.com"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="margin-left: 10px;"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg> info@pearldental.com</a></li><li><a href="location.html"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="margin-left: 10px;"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg> الرياض، حي الورود</a></li></ul></div>
+            </div>
+            <div class="footer-bottom"><p>© 2025 بيرل دنتال. جميع الحقوق محفوظة.</p><p>تصميم وتطوير بواسطة <span style="color: var(--primary-light); font-weight: 600;">م. سالم جمعة</span></p></div>
+        </div>
+    </footer>
+
+    <a href="https://wa.me/966501234567" class="whatsapp-float" target="_blank"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg></a>
+    <button class="back-to-top" aria-label="العودة للأعلى"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m18 15-6-6-6 6"/></svg></button>
+
+    <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+    <script src="js/main.js"></script>
+    <script>
+        function toggleFaq(el) {
+            const item = el.parentElement;
+            const isActive = item.classList.contains('active');
+            document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('active'));
+            if (!isActive) item.classList.add('active');
+        }
+    </script>
+</body>
+</html>

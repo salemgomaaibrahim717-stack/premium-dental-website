@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="معرض أعمال عيادة بيرل لطب الأسنان - شاهدوا حالات قبل وبعد العلاج">
+    <title>أعمالنا | بيرل لطب الأسنان</title>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🦷</text></svg>">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;800;900&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css">
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        .filter-bar {
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-bottom: 40px;
+        }
+        .filter-btn {
+            padding: 10px 24px;
+            border: 2px solid var(--gray-200);
+            border-radius: var(--radius-full);
+            background: var(--bg-primary);
+            color: var(--text-secondary);
+            font-family: var(--font-ar);
+            font-size: 15px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all var(--transition-base);
+        }
+        .filter-btn:hover, .filter-btn.active {
+            background: linear-gradient(135deg, var(--primary), var(--primary-light));
+            color: white;
+            border-color: var(--primary);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 15px rgba(13,148,136,0.3);
+        }
+        .gallery-masonry {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+        }
+        .gallery-masonry .gallery-item:nth-child(1) { grid-row: span 2; }
+        .gallery-masonry .gallery-item:nth-child(4) { grid-column: span 2; }
+        .gallery-masonry .gallery-item {
+            transition: opacity 0.4s ease, transform 0.4s ease;
+        }
+        .before-after-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 30px;
+        }
+        .ba-card {
+            background: var(--bg-primary);
+            border: 1px solid var(--gray-200);
+            border-radius: var(--radius-xl);
+            overflow: hidden;
+            transition: all var(--transition-base);
+        }
+        .ba-card:hover {
+            transform: translateY(-8px);
+            box-shadow: var(--shadow-xl);
+        }
+        .ba-images {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            position: relative;
+        }
+        .ba-images img {
+            width: 100%;
+            height: 220px;
+            object-fit: cover;
+        }
+        .ba-label {
+            position: absolute;
+            top: 10px;
+            padding: 4px 14px;
+            border-radius: var(--radius-full);
+            font-size: 12px;
+            font-weight: 700;
+            color: white;
+        }
+        .ba-label.before { right: 10px; background: #EF4444; }
+        .ba-label.after { left: 10px; background: #10B981; }
+        .ba-divider {
+            position: absolute;
+            left: 50%;
+            top: 0;
+            bottom: 0;
+            width: 3px;
+            background: white;
+            transform: translateX(-50%);
+            z-index: 5;
+        }
+        .ba-divider::after {
+            content: 'VS';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%,-50%);
+            background: var(--primary);
+            color: white;
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 11px;
+            font-weight: 800;
+            border: 3px solid white;
+        }
+        .ba-info {
+            padding: 24px;
+        }
+        .ba-info h4 {
+            font-size: 18px;
+            font-weight: 700;
+            margin-bottom: 6px;
+            color: var(--text-primary);
+        }
+        .ba-info p {
+            font-size: 14px;
+            color: var(--text-secondary);
+            line-height: 1.6;
+        }
+        .ba-tags {
+            display: flex;
+            gap: 8px;
+            margin-top: 12px;
+            flex-wrap: wrap;
+        }
+        .ba-tags span {
+            padding: 4px 12px;
+            background: var(--primary-50);
+            color: var(--primary);
+            border-radius: var(--radius-full);
+            font-size: 12px;
+            font-weight: 600;
+        }
+        @media (max-width: 768px) {
+            .gallery-masonry { grid-template-columns: 1fr 1fr; }
+            .gallery-masonry .gallery-item:nth-child(1) { grid-row: span 1; }
+            .gallery-masonry .gallery-item:nth-child(4) { grid-column: span 1; }
+            .before-after-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="loader-wrapper">
+        <div class="loader-content">
+            <div class="youtube-loader"></div>
+        </div>
+    </div>
+
+    <!-- NAVBAR -->
+    <nav class="navbar scrolled">
+        <div class="container">
+            <a href="index.html" class="nav-logo">
+                <div class="nav-logo-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/><path d="M3.22 12H9.5l.5-1 2 4.5 2-7 1.5 3.5h5.27"/></svg></div>
+                <div class="nav-logo-text"><span class="brand">بيرل دنتال</span><span class="tagline">PEARL DENTAL CLINIC</span></div>
+            </a>
+            <div class="nav-links">
+                <a href="index.html">الرئيسية</a><a href="services.html">خدماتنا</a><a href="team.html">فريقنا</a><a href="gallery.html" class="active">أعمالنا</a><a href="insurance.html">التأمين والأسعار</a><a href="location.html">الموقع</a><a href="contact.html">تواصل معنا</a>
+            </div>
+            <div class="nav-actions">
+                <button class="theme-toggle" aria-label="تبديل المظهر">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="moon-icon"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="sun-icon" style="display:none;"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
+                </button>
+                <a href="contact.html" class="btn-nav">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2v4"/><path d="M16 2v4"/><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M3 10h18"/><path d="m9 16 2 2 4-4"/></svg>
+                    احجز موعد
+                </a>
+                <button class="mobile-toggle" aria-label="القائمة"><span></span><span></span><span></span></button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- PAGE HEADER -->
+    <section class="page-header">
+        <h1>معرض أعمالنا</h1>
+        <div class="breadcrumb">
+            <a href="index.html">الرئيسية</a><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="margin: 0 10px;"><path d="m15 18-6-6 6-6"/></svg><span class="current">أعمالنا</span>
+        </div>
+    </section>
+
+    <!-- GALLERY -->
+    <section class="section">
+        <div class="container">
+            <div class="section-header reveal">
+                <div class="section-badge"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="margin-left: 5px;"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg> أعمالنا المتميزة</div>
+                <h2 class="section-title">نتائج <span>مذهلة</span> تشهد على خبرتنا</h2>
+                <p class="section-subtitle">استعرضوا مجموعة من حالاتنا التي تعكس مستوى الجودة والاحترافية في خدماتنا</p>
+            </div>
+
+            <!-- Filter -->
+            <div class="filter-bar reveal">
+                <button class="filter-btn active" data-filter="all">الكل</button>
+                <button class="filter-btn" data-filter="veneers">فينيرز</button>
+                <button class="filter-btn" data-filter="whitening">تبييض</button>
+                <button class="filter-btn" data-filter="implants">زراعة</button>
+                <button class="filter-btn" data-filter="orthodontics">تقويم</button>
+                <button class="filter-btn" data-filter="clinic">العيادة</button>
+            </div>
+
+            <!-- Gallery Grid -->
+            <div class="gallery-grid stagger-children reveal">
+                <div class="gallery-item" data-category="clinic">
+                    <img src="https://images.unsplash.com/photo-1629909613654-28e377c37b09?auto=compress&cs=tinysrgb&w=800" alt="العيادة من الداخل">
+                    <div class="gallery-overlay"><div><h4>عيادة بيرل</h4><p>تصميم عصري ومريح</p></div></div>
+                </div>
+                <div class="gallery-item" data-category="veneers">
+                    <img src="https://images.unsplash.com/photo-1551076805-e1869033e561?auto=compress&cs=tinysrgb&w=800" alt="فينيرز">
+                    <div class="gallery-overlay"><div><h4>ابتسامة هوليوود</h4><p>فينيرز خزفية - 12 سن</p></div></div>
+                </div>
+                <div class="gallery-item" data-category="implants">
+                    <img src="https://images.unsplash.com/photo-1588776814546-1ffcf47267a5?auto=compress&cs=tinysrgb&w=800" alt="زراعة">
+                    <div class="gallery-overlay"><div><h4>زراعة كاملة</h4><p>All-on-4 - الفك العلوي</p></div></div>
+                </div>
+                <div class="gallery-item" data-category="whitening">
+                    <img src="https://images.unsplash.com/photo-1571772996211-2f02c9727629?w=800&q=80" alt="تبييض">
+                    <div class="gallery-overlay"><div><h4>تبييض بالليزر</h4><p>8 درجات في جلسة واحدة</p></div></div>
+                </div>
+                <div class="gallery-item" data-category="orthodontics">
+                    <img src="https://images.unsplash.com/photo-1629909615184-74f495363b67?auto=compress&cs=tinysrgb&w=800" alt="تقويم">
+                    <div class="gallery-overlay"><div><h4>تقويم شفاف</h4><p>Invisalign - 10 أشهر</p></div></div>
+                </div>
+                <div class="gallery-item" data-category="clinic">
+                    <img src="https://images.unsplash.com/photo-1579684385127-1ef15d508118?auto=compress&cs=tinysrgb&w=800" alt="معدات طبية">
+                    <div class="gallery-overlay"><div><h4>معدات حديثة</h4><p>أحدث أجهزة التشخيص</p></div></div>
+                </div>
+                <div class="gallery-item" data-category="veneers">
+                    <img src="https://images.unsplash.com/photo-1606811971618-4486d14f3f99?auto=compress&cs=tinysrgb&w=800" alt="تجميل">
+                    <div class="gallery-overlay"><div><h4>تركيبات سيراميك</h4><p>تيجان E-max طبيعية</p></div></div>
+                </div>
+                <div class="gallery-item" data-category="implants">
+                    <img src="https://images.unsplash.com/photo-1609840114035-3c981b782dfe?auto=compress&cs=tinysrgb&w=800" alt="معالجة">
+                    <div class="gallery-overlay"><div><h4>زراعة فورية</h4><p>Straumann في يوم واحد</p></div></div>
+                </div>
+                <div class="gallery-item" data-category="whitening">
+                    <img src="https://images.unsplash.com/photo-1598256989800-fe5f95da9787?w=800&q=80" alt="نتيجة تبييض">
+                    <div class="gallery-overlay"><div><h4>Zoom تبييض</h4><p>نتائج مبهرة بجلسة واحدة</p></div></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- BEFORE & AFTER -->
+    <section class="section" style="background: var(--bg-secondary);">
+        <div class="container">
+            <div class="section-header reveal">
+                <div class="section-badge"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="margin-left: 5px;"><path d="m16 3-4 4-4-4"/><path d="m8 21 4-4 4 4"/><path d="M12 7v10"/></svg> قبل وبعد</div>
+                <h2 class="section-title">شاهدوا <span>الفرق</span> بأعينكم</h2>
+                <p class="section-subtitle">حالات حقيقية لمرضانا تعكس التحول المذهل في ابتساماتهم</p>
+            </div>
+
+            <div class="before-after-grid stagger-children reveal">
+                <div class="ba-card">
+                    <div class="ba-images">
+                        <img src="https://images.unsplash.com/photo-1598256989800-fe5f95da9787?auto=compress&cs=tinysrgb&w=600" alt="قبل">
+                        <img src="https://images.unsplash.com/photo-1551076805-e1869033e561?auto=compress&cs=tinysrgb&w=600" alt="بعد">
+                        <span class="ba-label before">قبل</span>
+                        <span class="ba-label after">بعد</span>
+                        <div class="ba-divider"></div>
+                    </div>
+                    <div class="ba-info">
+                        <h4>ابتسامة هوليوود كاملة</h4>
+                        <p>تحويل كامل للابتسامة باستخدام 20 فينير خزفي من أجود الأنواع مع تعديل لون وشكل الأسنان</p>
+                        <div class="ba-tags"><span>فينيرز</span><span>20 سن</span><span>جلستان</span></div>
+                    </div>
+                </div>
+                <div class="ba-card">
+                    <div class="ba-images">
+                        <img src="https://images.unsplash.com/photo-1588776814546-1ffcf47267a5?auto=compress&cs=tinysrgb&w=600" alt="قبل">
+                        <img src="https://images.unsplash.com/photo-1571772996211-2f02c9727629?auto=compress&cs=tinysrgb&w=600" alt="بعد">
+                        <span class="ba-label before">قبل</span>
+                        <span class="ba-label after">بعد</span>
+                        <div class="ba-divider"></div>
+                    </div>
+                    <div class="ba-info">
+                        <h4>زراعة الفك الكامل</h4>
+                        <p>زراعة All-on-6 للفك السفلي مع تركيبات زيركون ثابتة لاستعادة القدرة على المضغ والابتسام</p>
+                        <div class="ba-tags"><span>زراعة</span><span>All-on-6</span><span>3 أشهر</span></div>
+                    </div>
+                </div>
+                <div class="ba-card">
+                    <div class="ba-images">
+                        <img src="https://images.unsplash.com/photo-1629909615184-74f495363b67?auto=compress&cs=tinysrgb&w=600" alt="قبل">
+                        <img src="https://images.unsplash.com/photo-1606265752439-1f18756aa5fc?w=600&q=80" alt="بعد">
+                        <span class="ba-label before">قبل</span>
+                        <span class="ba-label after">بعد</span>
+                        <div class="ba-divider"></div>
+                    </div>
+                    <div class="ba-info">
+                        <h4>تقويم شفاف Invisalign</h4>
+                        <p>تصحيح اصطفاف الأسنان باستخدام التقويم الشفاف مع نتائج مذهلة خلال 10 أشهر فقط</p>
+                        <div class="ba-tags"><span>تقويم</span><span>Invisalign</span><span>10 أشهر</span></div>
+                    </div>
+                </div>
+                <div class="ba-card">
+                    <div class="ba-images">
+                        <img src="https://images.unsplash.com/photo-1598256989800-fe5f95da9787?w=600&q=80" alt="قبل">
+                        <img src="https://images.unsplash.com/photo-1571772996211-2f02c9727629?w=600&q=80" alt="بعد">
+                        <span class="ba-label before">قبل</span>
+                        <span class="ba-label after">بعد</span>
+                        <div class="ba-divider"></div>
+                    </div>
+                    <div class="ba-info">
+                        <h4>تبييض Zoom احترافي</h4>
+                        <p>تبييض أسنان بتقنية Zoom المتقدمة مع تحسين 8 درجات في اللون في جلسة واحدة</p>
+                        <div class="ba-tags"><span>تبييض</span><span>Zoom</span><span>جلسة واحدة</span></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="cta-section">
+        <div class="container">
+            <div class="cta-content reveal">
+                <h2>هل ترغب في نتائج مماثلة؟</h2>
+                <p>احجز استشارتك المجانية اليوم وابدأ رحلتك نحو ابتسامة أحلامك</p>
+                <a href="contact.html" class="btn-cta"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="margin-left: 10px;"><rect width="18" height="18" x="3" y="4" rx="2" ry="2"/><line x1="16" x2="16" y1="2" y2="6"/><line x1="8" x2="8" y1="2" y2="6"/><line x1="3" x2="21" y1="10" y2="10"/><path d="m9 16 2 2 4-4"/></svg> احجز استشارة مجانية</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand"><div class="logo"><div class="logo-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/><path d="M3.22 12H9.5l.5-1 2 4.5 2-7 1.5 3.5h5.27"/></svg></div><span class="logo-text">بيرل دنتال</span></div><p>عيادة بيرل لطب الأسنان - وجهتكم الأولى للعناية بصحة وجمال أسنانكم.</p><div class="footer-social"><a href="#" aria-label="Facebook"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg></a><a href="#" aria-label="Instagram"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="20" x="2" y="2" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"/></svg></a><a href="#" aria-label="Twitter"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 4s-.7 2.1-2 3.4c1.6 10-9.4 17.3-18 11.6 2.2.1 4.4-.6 6-2C3 15.5.5 9.6 3 5c2.2 2.6 5.6 4.1 9 4-.9-4.2 4-6.6 7-3.8 1.1 0 3-1.2 3-1.2z"/></svg></a><a href="#" aria-label="YouTube"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22.54 6.42a2.78 2.78 0 0 0-1.94-2C18.88 4 12 4 12 4s-6.88 0-8.6.42a2.78 2.78 0 0 0-1.94 2C1 8.14 1 12 1 12s0 3.86.42 5.58a2.78 2.78 0 0 0 1.94 2c1.72.42 8.6.42 8.6.42s6.88 0 8.6-.42a2.78 2.78 0 0 0 1.94-2C23 15.86 23 12 23 12s0-3.86-.42-5.58z"/><polygon points="9.75 15.02 15.5 12 9.75 8.98 9.75 15.02"/></svg></a><a href="#" aria-label="Snapchat"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2c-.5 0-1 .2-1.4.5a3 3 0 0 0-1.6 2.5c0 1.1-.3 2.1-.9 3-.6.9-1.5 1.5-2.6 1.8-.8.2-1.5.7-2 1.4-.5.7-.7 1.5-.7 2.3 0 .8.2 1.6.7 2.3.5.7 1.2 1.2 2 1.4 1.1.3 2 .9 2.6 1.8.6.9.9 1.9.9 3a3 3 0 0 0 1.6 2.5c.4.3.9.5 1.4.5s1-.2 1.4-.5a3 3 0 0 0 1.6-2.5c0-1.1.3-2.1.9-3 .6-.9 1.5-1.5 2.6-1.8.8-.2 1.5-.7 2-1.4.5-.7.7-1.5.7-2.3 0-.8-.2-1.6-.7-2.3-.5-.7-1.2-1.2-2-1.4-1.1-.3-2-.9-2.6-1.8-.6-.9-.9-1.9-.9-3a3 3 0 0 0-1.6-2.5c-.4-.3-.9-.5-1.4-.5z"/></svg></a></div></div>
+                <div class="footer-col"><h4>روابط سريعة</h4><ul><li><a href="index.html"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="margin-left: 8px;"><path d="m15 18-6-6 6-6"/></svg> الرئيسية</a></li><li><a href="services.html"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="margin-left: 8px;"><path d="m15 18-6-6 6-6"/></svg> خدماتنا</a></li><li><a href="team.html"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="margin-left: 8px;"><path d="m15 18-6-6 6-6"/></svg> فريقنا</a></li><li><a href="gallery.html"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="margin-left: 8px;"><path d="m15 18-6-6 6-6"/></svg> أعمالنا</a></li><li><a href="contact.html"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="margin-left: 8px;"><path d="m15 18-6-6 6-6"/></svg> تواصل معنا</a></li></ul></div>
+                <div class="footer-col"><h4>خدماتنا</h4><ul><li><a href="services.html"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="margin-left: 8px;"><path d="m15 18-6-6 6-6"/></svg> تبييض الأسنان</a></li><li><a href="services.html"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="margin-left: 8px;"><path d="m15 18-6-6 6-6"/></svg> فينيرز وتجميل</a></li><li><a href="services.html"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="margin-left: 8px;"><path d="m15 18-6-6 6-6"/></svg> زراعة الأسنان</a></li><li><a href="services.html"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="margin-left: 8px;"><path d="m15 18-6-6 6-6"/></svg> تقويم الأسنان</a></li><li><a href="services.html"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="margin-left: 8px;"><path d="m15 18-6-6 6-6"/></svg> جراحة الفم</a></li></ul></div>
+                <div class="footer-col"><h4>تواصل معنا</h4><ul><li><a href="tel:+966501234567"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="margin-left: 10px;"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg> +966 50 123 4567</a></li><li><a href="mailto:info@pearldental.com"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="margin-left: 10px;"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg> info@pearldental.com</a></li><li><a href="location.html"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="margin-left: 10px;"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg> الرياض، حي الورود</a></li></ul></div>
+            </div>
+            <div class="footer-bottom"><p>© 2025 بيرل دنتال. جميع الحقوق محفوظة.</p><p>تصميم وتطوير بواسطة <span style="color: var(--primary-light); font-weight: 600;">م. سالم جمعة</span></p></div>
+        </div>
+    </footer>
+
+    <a href="https://wa.me/966501234567" class="whatsapp-float" target="_blank"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg></a>
+    <button class="back-to-top" aria-label="العودة للأعلى"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m18 15-6-6-6 6"/></svg></button>
+
+    <!-- Lightbox -->
+    <div class="lightbox-overlay">
+        <button class="lightbox-close"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" x2="6" y1="6" y2="18"/><line x1="6" x2="18" y1="6" y2="18"/></svg></button>
+        <img src="" alt="معاينة">
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>
